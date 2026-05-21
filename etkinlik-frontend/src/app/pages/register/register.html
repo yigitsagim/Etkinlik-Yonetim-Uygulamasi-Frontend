@@ -1,0 +1,71 @@
+<div class="min-vh-100 d-flex align-items-center justify-content-center" style="background-color: var(--bg-primary);">
+  <div class="w-100" style="max-width: 420px; padding: 24px;">
+
+    <div class="text-center mb-4">
+      <div class="d-inline-flex align-items-center justify-content-center rounded-3 mb-3"
+           style="width: 56px; height: 56px; background-color: var(--accent-soft);">
+        <i class="bi bi-person-plus-fill fs-4" style="color: var(--accent);"></i>
+      </div>
+      <h2 class="fw-bold mb-1" style="color: var(--text-primary);">Hesap Oluştur</h2>
+      <p style="color: var(--text-secondary);">Hemen ücretsiz kayıt ol</p>
+    </div>
+
+    <div class="card p-4">
+      @if (errorMessage) {
+        <div class="alert alert-danger mb-3">
+          <i class="bi bi-exclamation-circle me-2"></i>{{ errorMessage }}
+        </div>
+      }
+      @if (successMessage) {
+        <div class="alert alert-success mb-3">
+          <i class="bi bi-check-circle me-2"></i>{{ successMessage }}
+        </div>
+      }
+
+      <form [formGroup]="form" (ngSubmit)="onSubmit()">
+        <div class="mb-3">
+          <label class="form-label">Ad Soyad</label>
+          <input type="text" class="form-control" formControlName="username" placeholder="Ad Soyad">
+          @if (form.get('username')?.invalid && form.get('username')?.touched) {
+            <div class="mt-1" style="color: var(--danger); font-size: 0.8rem;">
+              <i class="bi bi-exclamation-circle me-1"></i>Ad Soyad en az 3 karakter olmalıdır.
+            </div>
+          }
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">Email</label>
+          <input type="email" class="form-control" formControlName="email" placeholder="ornek@email.com">
+          @if (form.get('email')?.invalid && form.get('email')?.touched) {
+            <div class="mt-1" style="color: var(--danger); font-size: 0.8rem;">
+              <i class="bi bi-exclamation-circle me-1"></i>Geçerli bir email girin.
+            </div>
+          }
+        </div>
+
+        <div class="mb-4">
+          <label class="form-label">Şifre</label>
+          <input type="password" class="form-control" formControlName="password" placeholder="En az 8 karakter">
+          @if (form.get('password')?.invalid && form.get('password')?.touched) {
+            <div class="mt-1" style="color: var(--danger); font-size: 0.8rem;">
+              <i class="bi bi-exclamation-circle me-1"></i>Şifre en az 8 karakter olmalıdır.
+            </div>
+          }
+        </div>
+
+        <button type="submit" class="btn btn-primary w-100" [disabled]="loading">
+          @if (loading) {
+            <span class="spinner-border spinner-border-sm me-2"></span>Kayıt yapılıyor...
+          } @else {
+            <i class="bi bi-person-check me-2"></i>Kayıt Ol
+          }
+        </button>
+      </form>
+
+      <p class="text-center mt-3 mb-0" style="color: var(--text-secondary); font-size: 0.9rem;">
+        Zaten hesabın var mı?
+        <a routerLink="/login" style="color: var(--accent); text-decoration: none; font-weight: 500;">Giriş Yap</a>
+      </p>
+    </div>
+  </div>
+</div>

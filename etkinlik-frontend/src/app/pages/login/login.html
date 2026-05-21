@@ -1,0 +1,56 @@
+<div class="min-vh-100 d-flex align-items-center justify-content-center" style="background-color: var(--bg-primary);">
+  <div class="w-100" style="max-width: 420px; padding: 24px;">
+
+    <div class="text-center mb-4">
+      <div class="d-inline-flex align-items-center justify-content-center rounded-3 mb-3"
+           style="width: 56px; height: 56px; background-color: var(--accent-soft);">
+        <i class="bi bi-calendar-event-fill fs-4" style="color: var(--accent);"></i>
+      </div>
+      <h2 class="fw-bold mb-1" style="color: var(--text-primary);">Tekrar Hoş Geldin</h2>
+      <p style="color: var(--text-secondary);">Hesabına giriş yap</p>
+    </div>
+
+    <div class="card p-4">
+      @if (errorMessage) {
+        <div class="alert alert-danger mb-3">
+          <i class="bi bi-exclamation-circle me-2"></i>{{ errorMessage }}
+        </div>
+      }
+
+      <form [formGroup]="form" (ngSubmit)="onSubmit()">
+        <div class="mb-3">
+          <label class="form-label">Email</label>
+          <input type="email" class="form-control" formControlName="email" placeholder="ornek@email.com">
+          @if (form.get('email')?.invalid && form.get('email')?.touched) {
+            <div class="mt-1" style="color: var(--danger); font-size: 0.8rem;">
+              <i class="bi bi-exclamation-circle me-1"></i>Geçerli bir email girin.
+            </div>
+          }
+        </div>
+
+        <div class="mb-4">
+          <label class="form-label">Şifre</label>
+          <input type="password" class="form-control" formControlName="password" placeholder="••••••••">
+          @if (form.get('password')?.invalid && form.get('password')?.touched) {
+            <div class="mt-1" style="color: var(--danger); font-size: 0.8rem;">
+              <i class="bi bi-exclamation-circle me-1"></i>Şifre en az 8 karakter olmalıdır.
+            </div>
+          }
+        </div>
+
+        <button type="submit" class="btn btn-primary w-100" [disabled]="loading">
+          @if (loading) {
+            <span class="spinner-border spinner-border-sm me-2"></span>Giriş yapılıyor...
+          } @else {
+            <i class="bi bi-box-arrow-in-right me-2"></i>Giriş Yap
+          }
+        </button>
+      </form>
+
+      <p class="text-center mt-3 mb-0" style="color: var(--text-secondary); font-size: 0.9rem;">
+        Hesabın yok mu?
+        <a routerLink="/register" style="color: var(--accent); text-decoration: none; font-weight: 500;">Kayıt Ol</a>
+      </p>
+    </div>
+  </div>
+</div>
